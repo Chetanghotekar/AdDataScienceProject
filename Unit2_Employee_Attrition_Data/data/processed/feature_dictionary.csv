@@ -1,0 +1,58 @@
+feature,type,treatment
+Age,raw numeric,StandardScaler (after IQR cap for skewed cols)
+DailyRate,raw numeric,StandardScaler (after IQR cap for skewed cols)
+DistanceFromHome,raw numeric,StandardScaler (after IQR cap for skewed cols)
+HourlyRate,raw numeric,StandardScaler (after IQR cap for skewed cols)
+MonthlyIncome,raw numeric,StandardScaler (after IQR cap for skewed cols)
+MonthlyRate,raw numeric,StandardScaler (after IQR cap for skewed cols)
+NumCompaniesWorked,raw numeric,StandardScaler (after IQR cap for skewed cols)
+PercentSalaryHike,raw numeric,StandardScaler (after IQR cap for skewed cols)
+TotalWorkingYears,raw numeric,StandardScaler (after IQR cap for skewed cols)
+TrainingTimesLastYear,raw numeric,StandardScaler (after IQR cap for skewed cols)
+YearsAtCompany,raw numeric,StandardScaler (after IQR cap for skewed cols)
+YearsInCurrentRole,raw numeric,StandardScaler (after IQR cap for skewed cols)
+YearsSinceLastPromotion,raw numeric,StandardScaler (after IQR cap for skewed cols)
+YearsWithCurrManager,raw numeric,StandardScaler (after IQR cap for skewed cols)
+IncomePerJobLevel,derived numeric,StandardScaler
+TenureRatio,derived numeric,StandardScaler
+AvgYearsPerCompany,derived numeric,StandardScaler
+PromotionGapRatio,derived numeric,StandardScaler
+ManagerStability,derived numeric,StandardScaler
+SatisfactionIndex,derived numeric,StandardScaler
+CommuteTravelBurden,derived numeric,StandardScaler
+BusinessTravel,ordinal categorical,ordinal 0-2
+Gender,binary categorical,0/1
+OverTime,binary categorical,0/1
+Department_Human Resources,nominal categorical,one-hot
+Department_Research & Development,nominal categorical,one-hot
+Department_Sales,nominal categorical,one-hot
+EducationField_Human Resources,nominal categorical,one-hot
+EducationField_Life Sciences,nominal categorical,one-hot
+EducationField_Marketing,nominal categorical,one-hot
+EducationField_Medical,nominal categorical,one-hot
+EducationField_Other,nominal categorical,one-hot
+EducationField_Technical Degree,nominal categorical,one-hot
+JobRole_Healthcare Representative,nominal categorical,one-hot
+JobRole_Human Resources,nominal categorical,one-hot
+JobRole_Laboratory Technician,nominal categorical,one-hot
+JobRole_Manager,nominal categorical,one-hot
+JobRole_Manufacturing Director,nominal categorical,one-hot
+JobRole_Research Director,nominal categorical,one-hot
+JobRole_Research Scientist,nominal categorical,one-hot
+JobRole_Sales Executive,nominal categorical,one-hot
+JobRole_Sales Representative,nominal categorical,one-hot
+MaritalStatus_Divorced,nominal categorical,one-hot
+MaritalStatus_Married,nominal categorical,one-hot
+MaritalStatus_Single,nominal categorical,one-hot
+Education,raw ordinal,none (integer scale kept)
+EnvironmentSatisfaction,raw ordinal,none (integer scale kept)
+JobInvolvement,raw ordinal,none (integer scale kept)
+JobLevel,raw ordinal,none (integer scale kept)
+JobSatisfaction,raw ordinal,none (integer scale kept)
+PerformanceRating,raw ordinal,none (integer scale kept)
+RelationshipSatisfaction,raw ordinal,none (integer scale kept)
+StockOptionLevel,raw ordinal,none (integer scale kept)
+WorkLifeBalance,raw ordinal,none (integer scale kept)
+OvertimeLowSatisfaction,derived flag/band,none (0/1 or 0-3)
+AgeGroup,derived flag/band,none (0/1 or 0-3)
+TenureBand,derived flag/band,none (0/1 or 0-3)

@@ -16,7 +16,11 @@ This repository contains coursework projects for Advanced Data Science, structur
   - CRISP-DM Adapted End-to-End Workflow Diagram
   - Responsible AI, Fairness & Ethics Report
   - Comprehensive Exploratory Data Analysis (EDA) Jupyter Notebook & Visualizations
-- **Unit 2: Data Preprocessing & Feature Engineering** *(Upcoming)*
+- **[Unit 2: Data Preprocessing & Feature Engineering](./Unit2_Employee_Attrition_Data)** *(Completed)*
+  - Data Cleaning & Preprocessing Pipeline
+  - Feature Engineering & Scaling
+  - Data Pipeline Documentation & Reports
+  - Enterprise Data Preparation Notebook
 - **[Unit 3: Employee Attrition Prediction Models](./Unit3)** *(Completed)*
   - Classification Algorithms (Logistic Regression, Decision Tree, Random Forest, XGBoost)
   - 5-Fold Stratified Cross-Validation & Hyperparameter Tuning
