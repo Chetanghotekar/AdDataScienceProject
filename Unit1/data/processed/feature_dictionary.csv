@@ -1,0 +1,36 @@
+Feature Name,Data Type,Feature Classification,Value Range / Domain,Missing Values,Missing Pct (%),Unique Count,Description & Business Semantic,Business Impact
+Age,int64,Numerical (Discrete),18 - 60,0,0.0,43,Employee current age in years,"Core demographic variable, career lifecycle indicator"
+Attrition,object,Categorical (Binary),"Yes, No",0,0.0,2,Target variable: whether employee departed company,Primary prediction target for retention interventions
+BusinessTravel,object,Categorical (Ordinal),"Non-Travel, Travel_Rarely, Travel_Frequently",0,0.0,3,Frequency of business-related travel,Impacts work-life balance and burnout
+DailyRate,int64,Numerical (Continuous),102 - 1499,0,0.0,886,Daily billing/wage rate of employee ($),Compensation benchmarking metric
+Department,object,Categorical (Nominal),"Sales, R&D, Human Resources",0,0.0,3,Organizational department unit,Cross-department cultural and leadership variance
+DistanceFromHome,int64,Numerical (Discrete),1 - 29,0,0.0,29,Commute distance from residence to workplace (miles),Commute fatigue factor impacting turnover
+Education,int64,Categorical (Ordinal),1 (Below College) to 5 (Doctor),0,0.0,5,Formal education qualification level,Human capital and qualifications baseline
+EducationField,object,Categorical (Nominal),"Life Sciences, Medical, Marketing, Technical, Other, HR",0,0.0,6,Academic discipline of highest degree,Role-education alignment indicator
+EmployeeCount,int64,Redundant (Constant),1,0,0.0,1,Record counter constant,"Zero variance constant column, excluded from modeling"
+EmployeeNumber,int64,Redundant (ID),1 - 2068,0,0.0,1470,Unique employee identification identifier,"Arbitrary non-predictive identifier, excluded"
+EnvironmentSatisfaction,int64,Categorical (Ordinal),1 (Low) - 4 (Very High),0,0.0,4,Satisfaction with workplace physical environment,Psychological and physical safety indicator
+Gender,object,Categorical (Nominal),"Female, Male",0,0.0,2,Gender identity,Protected attribute for fairness and bias evaluation
+HourlyRate,int64,Numerical (Continuous),30 - 100,0,0.0,71,Hourly wage rate ($),Micro compensation structure
+JobInvolvement,int64,Categorical (Ordinal),1 (Low) - 4 (Very High),0,0.0,4,Degree of personal engagement in current job,Intrinsic motivation and cultural alignment
+JobLevel,int64,Categorical (Ordinal),1 (Entry) - 5 (Executive),0,0.0,5,Hierarchical career seniority tier,Hierarchy level correlated strongly with base income
+JobRole,object,Categorical (Nominal),9 distinct roles,0,0.0,9,Official designated functional position,"Determines workload, role demands, and market mobility"
+JobSatisfaction,int64,Categorical (Ordinal),1 (Low) - 4 (Very High),0,0.0,4,Overall job fulfillment rating,Leading indicator of voluntary resignation
+MaritalStatus,object,Categorical (Nominal),"Single, Married, Divorced",0,0.0,3,Marital status category,Life stage proxy; singles historically exhibit higher mobility
+MonthlyIncome,int64,Numerical (Continuous),1009 - 19999,0,0.0,1349,Gross monthly compensation ($),Crucial financial retention and market parity factor
+MonthlyRate,int64,Numerical (Continuous),2094 - 26999,0,0.0,1427,Monthly billing rate metric ($),Internal accounting billing rate
+NumCompaniesWorked,int64,Numerical (Discrete),0 - 9,0,0.0,10,Count of past employers prior to current tenure,Job-hopping tendency indicator
+Over18,object,Redundant (Constant),Y,0,0.0,1,Legal majority status confirmation,"Zero variance constant column, excluded"
+OverTime,object,Categorical (Binary),"Yes, No",0,0.0,2,Whether employee routinely works overtime,Direct operational proxy for burnout risk
+PercentSalaryHike,int64,Numerical (Continuous),11% - 25%,0,0.0,15,Percentage compensation growth in latest cycle (%),Recognition and incentive adequacy
+PerformanceRating,int64,Categorical (Ordinal),"3 (Excellent), 4 (Outstanding)",0,0.0,2,Latest manager performance rating,Merit performance evaluation baseline
+RelationshipSatisfaction,int64,Categorical (Ordinal),1 (Low) - 4 (Very High),0,0.0,4,Satisfaction with peer and team relationships,Social cohesion and workplace psychological safety
+StandardHours,int64,Redundant (Constant),80,0,0.0,1,Standard expected working hours per pay period,"Zero variance constant column, excluded"
+StockOptionLevel,int64,Categorical (Ordinal),0 (None) - 3 (High),0,0.0,4,Employee equity/stock incentive tier,Financial golden handcuff and wealth creation lever
+TotalWorkingYears,int64,Numerical (Discrete),0 - 40,0,0.0,40,Cumulative career professional experience (years),"Seniority, domain expertise, and life cycle stage"
+TrainingTimesLastYear,int64,Numerical (Discrete),0 - 6,0,0.0,7,Professional development training sessions attended,Organizational investment in upskilling
+WorkLifeBalance,int64,Categorical (Ordinal),1 (Bad) - 4 (Best),0,0.0,4,Perceived harmony between work and personal life,Key wellness indicator preventing resignation
+YearsAtCompany,int64,Numerical (Discrete),0 - 40,0,0.0,37,Total tenure years at current organization,Organizational loyalty and institutional knowledge
+YearsInCurrentRole,int64,Numerical (Discrete),0 - 18,0,0.0,19,Years spent in current functional role,Stagnation or mastery indicator
+YearsSinceLastPromotion,int64,Numerical (Discrete),0 - 15,0,0.0,16,Years elapsed since latest upward promotion,Career velocity and advancement satisfaction
+YearsWithCurrManager,int64,Numerical (Discrete),0 - 17,0,0.0,18,Tenure working under current direct reporting line,Manager-employee relationship and leadership retention
