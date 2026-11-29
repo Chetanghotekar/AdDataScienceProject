@@ -17,7 +17,13 @@ This repository contains coursework projects for Advanced Data Science, structur
   - Responsible AI, Fairness & Ethics Report
   - Comprehensive Exploratory Data Analysis (EDA) Jupyter Notebook & Visualizations
 - **Unit 2: Data Preprocessing & Feature Engineering** *(Upcoming)*
-- **Unit 3: Predictive Modeling & Hyperparameter Optimization** *(Upcoming)*
+- **[Unit 3: Employee Attrition Prediction Models](./Unit3)** *(Completed)*
+  - Classification Algorithms (Logistic Regression, Decision Tree, Random Forest, XGBoost)
+  - 5-Fold Stratified Cross-Validation & Hyperparameter Tuning
+  - Evaluation Metrics (Accuracy, Precision, Recall, F1, ROC-AUC)
+  - Regression Business Task (`JobSatisfaction` prediction)
+  - Top 15 Feature Importance & Actionable HR Business Interpretation Report
+  - Executed Model Jupyter Notebook (`03_employee_attrition_models.ipynb`)
 - **Unit 4: Model Evaluation, Explainability (XAI) & Fairness Auditing** *(Upcoming)*
 - **Unit 5: Operational Deployment & HR Retention Dashboard** *(Upcoming)*
 

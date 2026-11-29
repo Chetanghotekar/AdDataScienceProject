@@ -1,0 +1,89 @@
+{
+    "baseline_models": {
+        "Logistic Regression": {
+            "Accuracy": 0.7517,
+            "Precision": 0.3452,
+            "Recall": 0.617,
+            "F1": 0.4427,
+            "ROC-AUC": 0.7983,
+            "CV_Accuracy_Mean": 0.75,
+            "CV_Recall_Mean": 0.7368,
+            "CV_F1_Mean": 0.4886,
+            "CV_ROC_AUC_Mean": 0.8269
+        },
+        "Decision Tree": {
+            "Accuracy": 0.7721,
+            "Precision": 0.3571,
+            "Recall": 0.5319,
+            "F1": 0.4274,
+            "ROC-AUC": 0.6517,
+            "CV_Accuracy_Mean": 0.6964,
+            "CV_Recall_Mean": 0.4684,
+            "CV_F1_Mean": 0.3311,
+            "CV_ROC_AUC_Mean": 0.6263
+        },
+        "Random Forest": {
+            "Accuracy": 0.8231,
+            "Precision": 0.4419,
+            "Recall": 0.4043,
+            "F1": 0.4222,
+            "ROC-AUC": 0.7839,
+            "CV_Accuracy_Mean": 0.8529,
+            "CV_Recall_Mean": 0.4211,
+            "CV_F1_Mean": 0.4735,
+            "CV_ROC_AUC_Mean": 0.7906
+        },
+        "XGBoost": {
+            "Accuracy": 0.8401,
+            "Precision": 0.5,
+            "Recall": 0.4681,
+            "F1": 0.4835,
+            "ROC-AUC": 0.7679,
+            "CV_Accuracy_Mean": 0.8631,
+            "CV_Recall_Mean": 0.4579,
+            "CV_F1_Mean": 0.5175,
+            "CV_ROC_AUC_Mean": 0.7903
+        }
+    },
+    "tuned_models": {
+        "Tuned Random Forest": {
+            "Best_Params": {
+                "class_weight": "balanced",
+                "max_depth": null,
+                "min_samples_split": 5,
+                "n_estimators": 200
+            },
+            "Accuracy": 0.8333,
+            "Precision": 0.4722,
+            "Recall": 0.3617,
+            "F1": 0.4096,
+            "ROC-AUC": 0.7785
+        },
+        "Tuned XGBoost": {
+            "Best_Params": {
+                "learning_rate": 0.1,
+                "max_depth": 3,
+                "n_estimators": 200,
+                "scale_pos_weight": 5.189473684210526,
+                "subsample": 0.8
+            },
+            "Accuracy": 0.8163,
+            "Precision": 0.4222,
+            "Recall": 0.4043,
+            "F1": 0.413,
+            "ROC-AUC": 0.7736
+        }
+    },
+    "regression_task": {
+        "Ridge Regression": {
+            "MAE": 0.9607,
+            "RMSE": 1.144,
+            "R2": -0.0353
+        },
+        "Random Forest Regressor": {
+            "MAE": 0.9565,
+            "RMSE": 1.1245,
+            "R2": -0.0003
+        }
+    }
+}
