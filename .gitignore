@@ -1,6 +1,5 @@
 # Ignore other units until instructed
 Unit4/
-Unit5/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

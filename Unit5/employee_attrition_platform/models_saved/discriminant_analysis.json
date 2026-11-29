@@ -1,0 +1,55 @@
+{
+  "explained_variance_ratio": 1.0,
+  "top_discriminant_features": [
+    {
+      "Feature": "EducationField_Life Sciences",
+      "Discriminant_Coefficient": -0.8976532104961659,
+      "Absolute_Impact": 0.8976532104961659
+    },
+    {
+      "Feature": "EducationField_Other",
+      "Discriminant_Coefficient": -0.8315830949814675,
+      "Absolute_Impact": 0.8315830949814675
+    },
+    {
+      "Feature": "EducationField_Medical",
+      "Discriminant_Coefficient": -0.7510621383467928,
+      "Absolute_Impact": 0.7510621383467928
+    },
+    {
+      "Feature": "Department_Sales",
+      "Discriminant_Coefficient": 0.6817864559109995,
+      "Absolute_Impact": 0.6817864559109995
+    },
+    {
+      "Feature": "JobLevel",
+      "Discriminant_Coefficient": -0.6791238367452188,
+      "Absolute_Impact": 0.6791238367452188
+    },
+    {
+      "Feature": "EnvironmentSatisfaction",
+      "Discriminant_Coefficient": -0.6787029471170318,
+      "Absolute_Impact": 0.6787029471170318
+    },
+    {
+      "Feature": "OverTime_Yes",
+      "Discriminant_Coefficient": 0.6729910909021573,
+      "Absolute_Impact": 0.6729910909021573
+    },
+    {
+      "Feature": "EducationField_Technical Degree",
+      "Discriminant_Coefficient": -0.6350367623884018,
+      "Absolute_Impact": 0.6350367623884018
+    },
+    {
+      "Feature": "Department_Research & Development",
+      "Discriminant_Coefficient": 0.5420405652839133,
+      "Absolute_Impact": 0.5420405652839133
+    },
+    {
+      "Feature": "EducationField_Marketing",
+      "Discriminant_Coefficient": -0.4906308444239812,
+      "Absolute_Impact": 0.4906308444239812
+    }
+  ]
+}
