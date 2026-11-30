@@ -1,0 +1,264 @@
+{
+  "best_nn": {
+    "hidden": "(16,)",
+    "alpha": 10.0,
+    "auc": 0.6429217840982547
+  },
+  "overtime_lift": 1.645203488372093,
+  "overtime_attrition": 0.1925,
+  "no_overtime_attrition": 0.08878504672897196,
+  "dept_bayes": [
+    {
+      "department": "Human Resources",
+      "n": 56,
+      "leavers": 6,
+      "raw_rate": 0.1071
+    },
+    {
+      "department": "Research & Development",
+      "n": 990,
+      "leavers": 106,
+      "raw_rate": 0.1071
+    },
+    {
+      "department": "Sales",
+      "n": 424,
+      "leavers": 60,
+      "raw_rate": 0.1415
+    }
+  ],
+  "boxm_p": 0.0007587454625484457,
+  "lda_auc": 0.7216737736051887,
+  "qda_auc": 0.7049441000465831,
+  "chosen": "Logistic Regression",
+  "chosen_auc": 0.7298437667968609,
+  "chosen_pr_auc": 0.31400061528587403,
+  "eligible": [
+    "Gradient Boosting",
+    "Logistic Regression",
+    "Logistic Regression (balanced)",
+    "LDA"
+  ],
+  "family_best": {
+    "Bayesian": 0.674,
+    "Classical ML": 0.731,
+    "Discriminant Analysis": 0.722,
+    "Neural Network": 0.631
+  },
+  "one_se": 0.014057225921391638,
+  "comparison": [
+    {
+      "model": "Gradient Boosting",
+      "family": "Classical ML",
+      "roc_auc": 0.7308,
+      "pr_auc": 0.2792,
+      "f1": 0.3364,
+      "recall": 0.4244,
+      "precision": 0.2786,
+      "brier": 0.0958
+    },
+    {
+      "model": "Logistic Regression",
+      "family": "Classical ML",
+      "roc_auc": 0.7298,
+      "pr_auc": 0.314,
+      "f1": 0.3552,
+      "recall": 0.4884,
+      "precision": 0.2791,
+      "brier": 0.0946
+    },
+    {
+      "model": "Logistic Regression (balanced)",
+      "family": "Classical ML",
+      "roc_auc": 0.7226,
+      "pr_auc": 0.2949,
+      "f1": 0.3321,
+      "recall": 0.5116,
+      "precision": 0.2458,
+      "brier": 0.1977
+    },
+    {
+      "model": "LDA",
+      "family": "Discriminant Analysis",
+      "roc_auc": 0.7217,
+      "pr_auc": 0.3162,
+      "f1": 0.3415,
+      "recall": 0.5698,
+      "precision": 0.2438,
+      "brier": 0.0954
+    },
+    {
+      "model": "Random Forest",
+      "family": "Classical ML",
+      "roc_auc": 0.7165,
+      "pr_auc": 0.2554,
+      "f1": 0.3241,
+      "recall": 0.5116,
+      "precision": 0.2372,
+      "brier": 0.0967
+    },
+    {
+      "model": "QDA (regularised)",
+      "family": "Discriminant Analysis",
+      "roc_auc": 0.7049,
+      "pr_auc": 0.2352,
+      "f1": 0.3232,
+      "recall": 0.5233,
+      "precision": 0.2338,
+      "brier": 0.1079
+    },
+    {
+      "model": "SVM (RBF)",
+      "family": "Classical ML",
+      "roc_auc": 0.6744,
+      "pr_auc": 0.2176,
+      "f1": 0.316,
+      "recall": 0.5465,
+      "precision": 0.2222,
+      "brier": 0.0992
+    },
+    {
+      "model": "Naive Bayes (Gaussian)",
+      "family": "Bayesian",
+      "roc_auc": 0.6737,
+      "pr_auc": 0.2341,
+      "f1": 0.3089,
+      "recall": 0.5756,
+      "precision": 0.2111,
+      "brier": 0.1734
+    },
+    {
+      "model": "MLP Neural Net (16, strong reg.)",
+      "family": "Neural Network",
+      "roc_auc": 0.6311,
+      "pr_auc": 0.1725,
+      "f1": 0.2536,
+      "recall": 0.3605,
+      "precision": 0.1956,
+      "brier": 0.1061
+    },
+    {
+      "model": "k-NN (k=25)",
+      "family": "Classical ML",
+      "roc_auc": 0.6238,
+      "pr_auc": 0.1735,
+      "f1": 0.259,
+      "recall": 0.4826,
+      "precision": 0.177,
+      "brier": 0.1018
+    },
+    {
+      "model": "MLP Neural Net (32)",
+      "family": "Neural Network",
+      "roc_auc": 0.6188,
+      "pr_auc": 0.186,
+      "f1": 0.2729,
+      "recall": 0.5116,
+      "precision": 0.186,
+      "brier": 0.106
+    },
+    {
+      "model": "MLP Neural Net (64-32)",
+      "family": "Neural Network",
+      "roc_auc": 0.5409,
+      "pr_auc": 0.1413,
+      "f1": 0.2188,
+      "recall": 0.8314,
+      "precision": 0.126,
+      "brier": 0.1069
+    }
+  ],
+  "risk_bands": [
+    {
+      "risk": "Low",
+      "employees": 905,
+      "observed_attrition": 0.0641,
+      "leavers": 58,
+      "share_of_employees": 0.6156,
+      "share_of_all_leavers": 0.3372
+    },
+    {
+      "risk": "Medium",
+      "employees": 369,
+      "observed_attrition": 0.1518,
+      "leavers": 56,
+      "share_of_employees": 0.251,
+      "share_of_all_leavers": 0.3256
+    },
+    {
+      "risk": "High",
+      "employees": 196,
+      "observed_attrition": 0.2959,
+      "leavers": 58,
+      "share_of_employees": 0.1333,
+      "share_of_all_leavers": 0.3372
+    }
+  ],
+  "business": {
+    "breakeven_success_rate": 0.11291909692376116,
+    "assumptions": {
+      "replacement_cost_pct": 0.5,
+      "intervention_cost": 1500,
+      "success_rate": 0.2
+    },
+    "total_attrition_cost": 9699312.0,
+    "high_flagged": 196,
+    "high_leavers_captured": 58,
+    "net_benefit_high_band": 226726.80000000005,
+    "value_optimal_threshold": 0.17500000000000004,
+    "sensitivity": {
+      "5%": -163818.3,
+      "10%": -33636.59999999998,
+      "20%": 226726.80000000005,
+      "30%": 487090.19999999995,
+      "40%": 747453.6000000001
+    }
+  },
+  "drivers_up": {
+    "OverTime": 2.499,
+    "MaritalStatus_Single": 1.775,
+    "Age": 1.656,
+    "PromotionGapRatio": 1.412,
+    "BusinessTravel": 1.404,
+    "CommuteTravelBurden": 1.307
+  },
+  "drivers_down": {
+    "TenureBand": 0.641,
+    "JobRole_Research Scientist": 0.668,
+    "SatisfactionIndex": 0.682,
+    "JobLevel": 0.687,
+    "AgeGroup": 0.709,
+    "MonthlyIncome": 0.717
+  },
+  "segments": {
+    "Department": {
+      "Human Resources": 10.7,
+      "Research & Development": 10.7,
+      "Sales": 14.2
+    },
+    "OverTime": {
+      "No": 8.9,
+      "Yes": 19.2
+    },
+    "BusinessTravel": {
+      "Non-Travel": 8.7,
+      "Travel_Frequently": 20.2,
+      "Travel_Rarely": 10.1
+    },
+    "MaritalStatus": {
+      "Divorced": 9.7,
+      "Married": 9.2,
+      "Single": 16.7
+    },
+    "JobLevel": {
+      "1": 17.4,
+      "2": 11.2,
+      "3": 6.3,
+      "4": 4.5,
+      "5": 0.0
+    }
+  },
+  "headcount": 1470,
+  "attrition_rate": 0.11700680272108843,
+  "leavers": 172
+}

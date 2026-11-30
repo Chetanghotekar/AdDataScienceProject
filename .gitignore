@@ -1,5 +1,4 @@
-# Ignore other units until instructed
-Unit4/
+# Ignore temporary files
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

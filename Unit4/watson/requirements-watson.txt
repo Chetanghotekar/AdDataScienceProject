@@ -1,0 +1,11 @@
+# Environment that produces a model the Watson runtime can load.
+# Watson Machine Learning runtimes ship a fixed scikit-learn (the "scikit-learn_1.3" model type needs 1.3.x).
+# Training with a different version makes deployment fail ("trained using a version of scikit-learn other than 1.3").
+# Verify the current pairing with:  client.software_specifications.list()  and the IBM docs, then adjust.
+scikit-learn==1.3.2
+pandas==2.1.4
+numpy==1.26.4
+scipy<1.13
+joblib
+ibm-watsonx-ai
+requests

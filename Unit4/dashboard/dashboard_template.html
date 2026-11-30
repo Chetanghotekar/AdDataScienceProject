@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR Attrition Analytics Dashboard</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2433;--muted:#667085;--line:#e3e7ee;--blue:#2f5fb3;--red:#c8443f;--amber:#e2a21b;--green:#2e8b57;--teal:#1f8a8a}
+*{box-sizing:border-box}
+body{margin:0;font-family:Calibri,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#18233d;color:#fff;padding:18px 28px}
+header h1{margin:0;font-size:22px;font-weight:600}
+header p{margin:4px 0 0;color:#b8c3dd;font-size:13px}
+.filters{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:12px 28px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.filters label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+select,input{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+button{font:inherit;font-size:13px;padding:7px 12px;border:0;border-radius:6px;background:var(--blue);color:#fff;cursor:pointer}
+main{padding:20px 28px;max-width:1500px;margin:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .v{font-size:30px;font-weight:700;line-height:1.1}.kpi .l{font-size:12px;color:var(--muted);margin-top:4px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr);margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.card h3{margin:0 0 2px;font-size:15px}.card .sub{font-size:12px;color:var(--muted);margin-bottom:6px}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+@media(max-width:1000px){.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
+h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:600}
+.pill{display:inline-block;padding:2px 9px;border-radius:10px;font-size:12px;font-weight:600;color:#fff}
+.High{background:var(--red)}.Medium{background:var(--amber)}.Low{background:var(--green)}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.form label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.result{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.bar{height:16px;background:#e9edf3;border-radius:8px;overflow:hidden;width:320px}.bar>div{height:100%}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<header>
+  <h1>Employee Attrition Analytics Dashboard</h1>
+  <p id="sub"></p>
+</header>
+<div class="filters">
+  <label>Department<select id="fDept"></select></label>
+  <label>Risk category<select id="fRisk"><option>All</option><option>High</option><option>Medium</option><option>Low</option></select></label>
+  <label>Job level<select id="fLevel"></select></label>
+  <label>Overtime<select id="fOt"><option>All</option><option>Yes</option><option>No</option></select></label>
+  <button onclick="resetFilters()">Reset</button>
+  <span id="count" class="note"></span>
+</div>
+<main>
+  <h2>HR KPIs</h2>
+  <div class="kpis" id="kpis"></div>
+
+  <h2>Attrition by department &amp; trends</h2>
+  <div class="grid">
+    <div class="card c6"><h3>Attrition by department</h3><div class="sub">Actual attrition vs average predicted risk (out-of-fold)</div><div id="chDept"></div></div>
+    <div class="card c6"><h3>Department-wise trend by tenure</h3><div class="sub">Attrition % by years at company (cells under 15 employees are hidden). The data has no calendar dates, so tenure cohorts stand in for a time trend</div><div id="chTrend"></div></div>
+  </div>
+
+  <h2>Employee risk categories</h2>
+  <div class="grid">
+    <div class="card c4"><h3>Risk distribution</h3><div class="sub" id="bandSub"></div><div id="chRisk"></div></div>
+    <div class="card c4"><h3>Do the bands work?</h3><div class="sub">Observed attrition per band (all employees, cross-validated)</div><div id="chBand"></div></div>
+    <div class="card c4"><h3>Risk by department</h3><div class="sub">Share of employees in each band</div><div id="chRiskDept"></div></div>
+    <div class="card c12"><h3>Highest-risk employees (watch-list)</h3><div class="sub">Top 15 by predicted probability within the current filter. Sensitive: restrict to HR use</div><div class="scroll"><table id="tbl"></table></div></div>
+  </div>
+
+  <h2>Workforce demographics</h2>
+  <div class="grid">
+    <div class="card c4"><h3>Age distribution</h3><div id="chAge"></div></div>
+    <div class="card c4"><h3>Gender &amp; marital status</h3><div id="chGender"></div></div>
+    <div class="card c4"><h3>Job level &amp; tenure</h3><div id="chLevel"></div></div>
+  </div>
+
+  <h2>Attrition prediction (what-if)</h2>
+  <div class="grid"><div class="card c12">
+    <h3>Score a single employee</h3>
+    <div class="sub">Runs the deployed logistic model in your browser (JavaScript port, checked against the Python model). Unlisted fields use workforce medians/modes.</div>
+    <div class="form" id="form"></div>
+    <div class="result">
+      <div><div class="note">Probability of leaving</div><div style="font-size:34px;font-weight:700" id="wP">-</div></div>
+      <div><div class="bar"><div id="wBar"></div></div><div class="note" id="wCat"></div></div>
+      <div id="wFactors" style="font-size:13px"></div>
+    </div>
+  </div></div>
+
+  <h2>Model performance</h2>
+  <div class="grid">
+    <div class="card c7"><h3>Model comparison (5-fold CV ROC-AUC)</h3><div class="sub">Neural networks, Bayesian, discriminant and classical models</div><div id="chModels"></div></div>
+    <div class="card c5"><h3 id="mTitle"></h3><div class="sub">Deployed model, cross-validated</div><table id="mTbl"></table><div class="note" id="mNote"></div></div>
+    <div class="card c12"><h3>Strongest drivers (logistic-regression odds ratios)</h3><div class="sub">&gt;1 raises attrition risk, &lt;1 lowers it, per 1 SD (numeric) or vs. category absent (one-hot). Caution: Age, AgeGroup, TotalWorkingYears and tenure are correlated, so their individual signs (e.g. Age up, AgeGroup down) are not separately interpretable</div><div id="chDrivers"></div></div>
+  </div>
+  <p class="note">Synthetic demonstration data. Scores are statistical risk estimates, not decisions about individuals; use only within HR policy and data-protection rules.</p>
+</main>
+
+<script>/*PLOTLY*/</script>
+<script>/*SCORING*/</script>
+<script>
+/*DATA*/
+const E = PAYLOAD.emp, M = PAYLOAD.meta, SPEC = PAYLOAD.spec;
+const RC = {High: "#c8443f", Medium: "#e2a21b", Low: "#2e8b57"};
+const FAM = {"Classical ML": "#2f5fb3", "Bayesian": "#2e8b57", "Discriminant Analysis": "#c8443f", "Neural Network": "#7b62b3"};
+const CFG = {displayModeBar: false, responsive: true};
+const LAY = (o) => Object.assign({margin: {l: 45, r: 10, t: 10, b: 40}, height: 300, font: {family: "Calibri,Arial", size: 12}, paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", legend: {orientation: "h", y: -0.2}}, o || {});
+const uniq = (k) => [...new Set(E.map(e => e[k]))].sort((a, b) => a > b ? 1 : -1);
+const mean = (a) => a.length ? a.reduce((s, v) => s + v, 0) / a.length : 0;
+const pc = (v, d = 1) => (v * 100).toFixed(d) + "%";
+const $ = (id) => document.getElementById(id);
+
+function fill(id, vals) { $(id).innerHTML = ["All", ...vals].map(v => `<option>${v}</option>`).join(""); }
+fill("fDept", uniq("dept")); fill("fLevel", uniq("level"));
+["fDept", "fRisk", "fLevel", "fOt"].forEach(id => $(id).onchange = render);
+function resetFilters() { ["fDept", "fRisk", "fLevel", "fOt"].forEach(id => $(id).value = "All"); render(); }
+function cur() {
+  const d = $("fDept").value, r = $("fRisk").value, l = $("fLevel").value, o = $("fOt").value;
+  return E.filter(e => (d === "All" || e.dept === d) && (r === "All" || e.risk === r) && (l === "All" || String(e.level) === l) && (o === "All" || e.ot === o));
+}
+function groupBy(a, k) { const m = {}; a.forEach(e => (m[e[k]] = m[e[k]] || []).push(e)); return m; }
+
+function render() {
+  const D = cur(), all = E;
+  $("sub").textContent = `${all.length} employees · model: ${M.chosen} (CV AUC ${M.auc.toFixed(3)}) · trained ${M.trained_at.slice(0, 10)}`;
+  $("count").textContent = `${D.length} of ${all.length} employees match`;
+  const att = mean(D.map(e => e.left)), high = D.filter(e => e.risk === "High").length;
+  const attAll = mean(all.map(e => e.left));
+  const kp = [[pc(1 - att), "Retention rate", ""], [pc(att), "Attrition rate", `company ${pc(attAll)}`], [D.length, "Headcount", ""],
+    [D.filter(e => e.left).length, "Employees who left", ""], [high, "High-risk employees", D.length ? pc(high / D.length) + " of selection" : ""],
+    [pc(mean(D.map(e => e.p))), "Avg predicted risk", ""], [M.auc.toFixed(3), "Model ROC-AUC", "5-fold CV"]];
+  $("kpis").innerHTML = kp.map(k => `<div class="kpi"><div class="v">${k[0]}</div><div class="l">${k[1]}${k[2] ? " · " + k[2] : ""}</div></div>`).join("");
+
+  // department attrition (actual vs predicted)
+  const g = groupBy(D, "dept"), ds = Object.keys(g).sort();
+  Plotly.react("chDept", [
+    {type: "bar", name: "Actual attrition", x: ds, y: ds.map(k => mean(g[k].map(e => e.left)) * 100), marker: {color: "#2f5fb3"}, text: ds.map(k => (mean(g[k].map(e => e.left)) * 100).toFixed(1) + "%"), textposition: "outside"},
+    {type: "bar", name: "Avg predicted risk", x: ds, y: ds.map(k => mean(g[k].map(e => e.p)) * 100), marker: {color: "#9db7e0"}}
+  ], LAY({barmode: "group", yaxis: {title: "%", rangemode: "tozero"}}), CFG);
+
+  // trend by tenure band per department
+  const bands = ["0-1 yrs", "2-5 yrs", "6-10 yrs", "11+ yrs"], pal = ["#2f5fb3", "#c8443f", "#2e8b57", "#7b62b3"];
+  Plotly.react("chTrend", ds.map((k, i) => {
+    const gg = groupBy(g[k], "tband");
+    return {type: "scatter", mode: "lines+markers", name: `${k} (n=${g[k].length})`, x: bands, y: bands.map(b => gg[b] && gg[b].length >= 15 ? mean(gg[b].map(e => e.left)) * 100 : null), line: {color: pal[i % 4]}, connectgaps: false};
+  }), LAY({yaxis: {title: "attrition %", rangemode: "tozero"}}), CFG);
+
+  // risk charts
+  const rk = ["Low", "Medium", "High"], rg = groupBy(D, "risk");
+  $("bandSub").textContent = `Low < ${M.bands.low_max} · Medium < ${M.bands.medium_max} · High ≥ ${M.bands.medium_max} predicted probability`;
+  Plotly.react("chRisk", [{type: "pie", hole: .55, labels: rk, values: rk.map(k => (rg[k] || []).length), marker: {colors: rk.map(k => RC[k])}, textinfo: "label+percent", sort: false}], LAY({showlegend: false, margin: {l: 10, r: 10, t: 10, b: 10}}), CFG);
+  const bg = groupBy(E, "risk");
+  Plotly.react("chBand", [{type: "bar", x: rk, y: rk.map(k => mean((bg[k] || []).map(e => e.left)) * 100), marker: {color: rk.map(k => RC[k])}, text: rk.map(k => (mean((bg[k] || []).map(e => e.left)) * 100).toFixed(1) + "%"), textposition: "outside"}], LAY({yaxis: {title: "observed attrition %", rangemode: "tozero"}}), CFG);
+  Plotly.react("chRiskDept", rk.map(r => ({type: "bar", name: r, x: ds, y: ds.map(k => g[k].filter(e => e.risk === r).length / g[k].length * 100), marker: {color: RC[r]}})), LAY({barmode: "stack", yaxis: {title: "% of department"}}), CFG);
+
+  const top = [...D].sort((a, b) => b.p - a.p).slice(0, 15);
+  $("tbl").innerHTML = "<tr><th>Employee</th><th>Department</th><th>Role</th><th>Level</th><th>Income</th><th>Tenure</th><th>Overtime</th><th>Risk</th><th>P(leave)</th></tr>" +
+    top.map(e => `<tr><td>${e.id}</td><td>${e.dept}</td><td>${e.role}</td><td>${e.level}</td><td>${e.income.toLocaleString()}</td><td>${e.tenure} yrs</td><td>${e.ot}</td><td><span class="pill ${e.risk}">${e.risk}</span></td><td>${pc(e.p)}</td></tr>`).join("");
+
+  // demographics
+  Plotly.react("chAge", [{type: "histogram", x: D.map(e => e.age), nbinsx: 14, marker: {color: "#2f5fb3"}, name: "all"}, {type: "histogram", x: D.filter(e => e.left).map(e => e.age), nbinsx: 14, marker: {color: "#c8443f"}, name: "left"}], LAY({barmode: "overlay", xaxis: {title: "age"}, yaxis: {title: "employees"}, bargap: .05}), CFG);
+  Plotly.restyle("chAge", {opacity: [0.8, 0.85]});
+  const gen = groupBy(D, "gender"), mar = groupBy(D, "marital");
+  Plotly.react("chGender", [
+    {type: "bar", name: "Gender", x: Object.keys(gen), y: Object.values(gen).map(a => a.length), marker: {color: "#2f5fb3"}},
+    {type: "bar", name: "Marital status", x: Object.keys(mar), y: Object.values(mar).map(a => a.length), marker: {color: "#1f8a8a"}}], LAY({barmode: "group", yaxis: {title: "employees"}}), CFG);
+  const lv = groupBy(D, "level"), tbn = groupBy(D, "tband");
+  Plotly.react("chLevel", [
+    {type: "bar", name: "Job level", x: Object.keys(lv).map(k => "L" + k), y: Object.values(lv).map(a => a.length), marker: {color: "#7b62b3"}},
+    {type: "bar", name: "Tenure band", x: bands, y: bands.map(b => (tbn[b] || []).length), marker: {color: "#e2a21b"}}], LAY({barmode: "group", yaxis: {title: "employees"}}), CFG);
+}
+
+// ---------- what-if predictor ----------
+const F = [
+  ["Age", "num", 18, 65], ["MonthlyIncome", "num", 1000, 30000], ["JobLevel", "sel", [1, 2, 3, 4, 5]], ["OverTime", "sel", SPEC.choices.OverTime],
+  ["BusinessTravel", "sel", SPEC.choices.BusinessTravel], ["Department", "sel", SPEC.choices.Department], ["MaritalStatus", "sel", SPEC.choices.MaritalStatus],
+  ["JobSatisfaction", "sel", [1, 2, 3, 4]], ["EnvironmentSatisfaction", "sel", [1, 2, 3, 4]], ["WorkLifeBalance", "sel", [1, 2, 3, 4]],
+  ["RelationshipSatisfaction", "sel", [1, 2, 3, 4]], ["DistanceFromHome", "num", 0, 60], ["YearsAtCompany", "num", 0, 40],
+  ["YearsSinceLastPromotion", "num", 0, 40], ["TotalWorkingYears", "num", 0, 45], ["StockOptionLevel", "sel", [0, 1, 2, 3]]];
+$("form").innerHTML = F.map(f => {
+  const dv = SPEC.defaults[f[0]];
+  return `<label>${f[0]}` + (f[1] === "num" ? `<input type="number" id="w_${f[0]}" value="${dv}" min="${f[2]}" max="${f[3]}">` :
+    `<select id="w_${f[0]}">${f[2].map(o => `<option ${String(o) === String(dv) ? "selected" : ""}>${o}</option>`).join("")}</select>`) + "</label>";
+}).join("");
+function whatif() {
+  const e = {};
+  F.forEach(f => { const v = $("w_" + f[0]).value; e[f[0]] = f[1] === "num" || ["JobLevel", "JobSatisfaction", "EnvironmentSatisfaction", "WorkLifeBalance", "RelationshipSatisfaction", "StockOptionLevel"].includes(f[0]) ? Number(v) : v; });
+  e.YearsInCurrentRole = Math.min(SPEC.defaults.YearsInCurrentRole, e.YearsAtCompany);
+  e.YearsWithCurrManager = Math.min(SPEC.defaults.YearsWithCurrManager, e.YearsAtCompany);
+  e.TotalWorkingYears = Math.max(e.TotalWorkingYears, e.YearsAtCompany);
+  const r = scoreEmployee(SPEC, e), p = r.p;
+  const cat = p < M.bands.low_max ? "Low" : p < M.bands.medium_max ? "Medium" : "High";
+  $("wP").textContent = pc(p); $("wBar").style.width = Math.min(p * 100, 100) + "%"; $("wBar").style.background = RC[cat];
+  $("wCat").innerHTML = `Risk category: <span class="pill ${cat}">${cat}</span> · decision threshold ${M.threshold}`;
+  const c = Object.entries(r.contrib).sort((a, b) => b[1] - a[1]);
+  $("wFactors").innerHTML = "<b>Pushes risk up:</b> " + c.slice(0, 3).filter(x => x[1] > 0).map(x => `${x[0]} (+${x[1].toFixed(2)})`).join(", ") +
+    "<br><b>Pushes risk down:</b> " + c.slice(-3).reverse().filter(x => x[1] < 0).map(x => `${x[0]} (${x[1].toFixed(2)})`).join(", ");
+}
+document.querySelectorAll("#form input,#form select").forEach(el => el.oninput = whatif); whatif();
+
+// ---------- model performance ----------
+const cands = [...M.candidates].sort((a, b) => a.roc_auc - b.roc_auc);
+Plotly.react("chModels", Object.keys(FAM).map(f => { const cs = cands.filter(c => c.family === f);
+  return {type: "bar", orientation: "h", name: f, y: cs.map(c => c.model), x: cs.map(c => c.roc_auc), error_x: {type: "data", array: cs.map(c => c.roc_auc_fold_std / Math.sqrt(5)), color: "#444", thickness: 1.2},
+    marker: {color: FAM[f]}, text: cs.map(c => c.roc_auc.toFixed(3)), textposition: "inside", insidetextanchor: "start", textfont: {color: "#fff"}}; }),
+  LAY({height: 400, barmode: "overlay", margin: {l: 190, r: 20, t: 10, b: 70}, xaxis: {range: [0.45, 0.8], title: "CV ROC-AUC (±1 SE)"}, yaxis: {categoryorder: "array", categoryarray: cands.map(c => c.model)}}), CFG);
+$("mTitle").textContent = M.chosen;
+const rows = [["ROC-AUC", M.auc], ["PR-AUC", M.pr_auc], ["F1 @ threshold", M.f1], ["Precision", M.precision], ["Recall", M.recall], ["Brier score", M.brier], ["Decision threshold", M.threshold]];
+$("mTbl").innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td><b>${r[1].toFixed(3)}</b></td></tr>`).join("");
+$("mNote").textContent = `Baseline PR-AUC equals the attrition rate (${pc(mean(E.map(e => e.left)))}); recall ${pc(M.recall, 0)} means about half of leavers are flagged, at ${pc(M.precision, 0)} precision.`;
+const drv = Object.assign({}, M.drivers_down, M.drivers_up), dk = Object.keys(drv).sort((a, b) => drv[a] - drv[b]);
+Plotly.react("chDrivers", [{type: "bar", orientation: "h", y: dk, x: dk.map(k => drv[k]), marker: {color: dk.map(k => drv[k] > 1 ? "#c8443f" : "#2e8b57")}, text: dk.map(k => drv[k].toFixed(2)), textposition: "outside"}],
+  LAY({height: 380, margin: {l: 190, r: 40, t: 10, b: 40}, xaxis: {range: [0.4, 2.9], title: "odds ratio"}, shapes: [{type: "line", x0: 1, x1: 1, y0: -0.5, y1: dk.length - 0.5, line: {color: "#333", width: 1}}]}), CFG);
+
+render();
+</script>
+</body>
+</html>

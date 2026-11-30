@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+*.log
+.venv/
+node_modules/
+watson/build/
+watson/deployment_info.json
+watson/package/hr_preprocessing.py

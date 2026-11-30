@@ -1,0 +1,974 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Employee Attrition Scoring API",
+    "description": "Predicts the probability that an employee leaves within the observation window and assigns a Low / Medium / High risk band. Missing fields are allowed - they are imputed by the model pipeline.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "ops"
+        ],
+        "summary": "Health",
+        "description": "Liveness + model-loaded check.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/model": {
+      "get": {
+        "tags": [
+          "ops"
+        ],
+        "summary": "Model Info",
+        "description": "Model card: algorithm, CV metrics, thresholds, risk bands, expected input fields.",
+        "operationId": "model_info_v1_model_get",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/predict": {
+      "post": {
+        "tags": [
+          "scoring"
+        ],
+        "summary": "Predict",
+        "description": "Score one or many employees.",
+        "operationId": "predict_v1_predict_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ml/v4/deployments/local/predictions": {
+      "post": {
+        "tags": [
+          "scoring (Watson-compatible)"
+        ],
+        "summary": "Watson Style",
+        "description": "Same request/response shape as a Watson Machine Learning online deployment:\nreturns [predicted class, [P(stay), P(leave)]] per row.",
+        "operationId": "watson_style_ml_v4_deployments_local_predictions_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WatsonRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/risk-scores": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Risk Scores",
+        "description": "Pre-computed out-of-fold risk scores for the current workforce (feeds the dashboard).",
+        "operationId": "risk_scores_v1_risk_scores_get",
+        "parameters": [
+          {
+            "name": "department",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Department"
+            }
+          },
+          {
+            "name": "risk_category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "Low",
+                    "Medium",
+                    "High"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Risk Category"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 100,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Employee": {
+        "properties": {
+          "EmployeeNumber": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Employeenumber",
+            "description": "Optional identifier echoed back in the response"
+          },
+          "Age": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 75.0,
+                "minimum": 16.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Age"
+          },
+          "BusinessTravel": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Non-Travel",
+                  "Travel_Rarely",
+                  "Travel_Frequently"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Businesstravel"
+          },
+          "DailyRate": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dailyrate"
+          },
+          "Department": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Sales",
+                  "Research & Development",
+                  "Human Resources"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Department"
+          },
+          "DistanceFromHome": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 200.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distancefromhome"
+          },
+          "Education": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 5.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Education"
+          },
+          "EducationField": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Educationfield"
+          },
+          "EnvironmentSatisfaction": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 4.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environmentsatisfaction"
+          },
+          "Gender": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Male",
+                  "Female"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gender"
+          },
+          "HourlyRate": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hourlyrate"
+          },
+          "JobInvolvement": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 4.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Jobinvolvement"
+          },
+          "JobLevel": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 5.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Joblevel"
+          },
+          "JobRole": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Jobrole"
+          },
+          "JobSatisfaction": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 4.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Jobsatisfaction"
+          },
+          "MaritalStatus": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Single",
+                  "Married",
+                  "Divorced"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maritalstatus"
+          },
+          "MonthlyIncome": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthlyincome"
+          },
+          "MonthlyRate": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthlyrate"
+          },
+          "NumCompaniesWorked": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 40.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Numcompaniesworked"
+          },
+          "OverTime": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Yes",
+                  "No"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overtime"
+          },
+          "PercentSalaryHike": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Percentsalaryhike"
+          },
+          "PerformanceRating": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 4.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Performancerating"
+          },
+          "RelationshipSatisfaction": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 4.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relationshipsatisfaction"
+          },
+          "StockOptionLevel": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 3.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stockoptionlevel"
+          },
+          "TotalWorkingYears": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 60.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Totalworkingyears"
+          },
+          "TrainingTimesLastYear": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 20.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trainingtimeslastyear"
+          },
+          "WorkLifeBalance": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 4.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Worklifebalance"
+          },
+          "YearsAtCompany": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 60.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Yearsatcompany"
+          },
+          "YearsInCurrentRole": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 60.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Yearsincurrentrole"
+          },
+          "YearsSinceLastPromotion": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 60.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Yearssincelastpromotion"
+          },
+          "YearsWithCurrManager": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 60.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Yearswithcurrmanager"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Employee",
+        "description": "One employee record. All fields optional (missing values are imputed).",
+        "example": {
+          "Age": 29,
+          "BusinessTravel": "Travel_Frequently",
+          "DailyRate": 800,
+          "Department": "Sales",
+          "DistanceFromHome": 22,
+          "Education": 3,
+          "EducationField": "Marketing",
+          "EmployeeNumber": 1001,
+          "EnvironmentSatisfaction": 1,
+          "Gender": "Male",
+          "HourlyRate": 60,
+          "JobInvolvement": 2,
+          "JobLevel": 1,
+          "JobRole": "Sales Representative",
+          "JobSatisfaction": 2,
+          "MaritalStatus": "Single",
+          "MonthlyIncome": 2800,
+          "MonthlyRate": 12000,
+          "NumCompaniesWorked": 3,
+          "OverTime": "Yes",
+          "PercentSalaryHike": 12,
+          "PerformanceRating": 3,
+          "RelationshipSatisfaction": 2,
+          "StockOptionLevel": 0,
+          "TotalWorkingYears": 5,
+          "TrainingTimesLastYear": 2,
+          "WorkLifeBalance": 2,
+          "YearsAtCompany": 2,
+          "YearsInCurrentRole": 1,
+          "YearsSinceLastPromotion": 2,
+          "YearsWithCurrManager": 1
+        }
+      },
+      "Factor": {
+        "properties": {
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "contribution": {
+            "type": "number",
+            "title": "Contribution",
+            "description": "Log-odds contribution; positive raises risk"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feature",
+          "contribution"
+        ],
+        "title": "Factor"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "PredictRequest": {
+        "properties": {
+          "employees": {
+            "items": {
+              "$ref": "#/components/schemas/Employee"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "minItems": 1,
+            "title": "Employees"
+          },
+          "explain": {
+            "type": "boolean",
+            "title": "Explain",
+            "description": "Include the top factors that push each score up/down (logistic model only)",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "employees"
+        ],
+        "title": "PredictRequest"
+      },
+      "PredictResponse": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "decision_threshold": {
+            "type": "number",
+            "title": "Decision Threshold"
+          },
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/Prediction"
+            },
+            "type": "array",
+            "title": "Predictions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "decision_threshold",
+          "predictions"
+        ],
+        "title": "PredictResponse"
+      },
+      "Prediction": {
+        "properties": {
+          "EmployeeNumber": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Employeenumber"
+          },
+          "attrition_probability": {
+            "type": "number",
+            "title": "Attrition Probability"
+          },
+          "prediction": {
+            "type": "integer",
+            "title": "Prediction",
+            "description": "1 if probability >= decision_threshold"
+          },
+          "risk_category": {
+            "type": "string",
+            "enum": [
+              "Low",
+              "Medium",
+              "High"
+            ],
+            "title": "Risk Category"
+          },
+          "top_risk_factors": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Factor"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top Risk Factors"
+          },
+          "top_protective_factors": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Factor"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top Protective Factors"
+          }
+        },
+        "type": "object",
+        "required": [
+          "attrition_probability",
+          "prediction",
+          "risk_category"
+        ],
+        "title": "Prediction"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WatsonInput": {
+        "properties": {
+          "fields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Fields"
+          },
+          "values": {
+            "items": {
+              "items": {},
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Values"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fields",
+          "values"
+        ],
+        "title": "WatsonInput"
+      },
+      "WatsonRequest": {
+        "properties": {
+          "input_data": {
+            "items": {
+              "$ref": "#/components/schemas/WatsonInput"
+            },
+            "type": "array",
+            "title": "Input Data"
+          }
+        },
+        "type": "object",
+        "required": [
+          "input_data"
+        ],
+        "title": "WatsonRequest"
+      }
+    }
+  }
+}
